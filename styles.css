@@ -329,3 +329,29 @@ h1.script, h2.script { font-family: var(--script); font-weight: 400; line-height
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Branding Work: barn case study cards and the case study viewer */
+.portfolio { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 36px; }
+.portfolio > .case-card { flex: 0 1 340px; min-width: 0; }
+.case-card { display: grid; justify-items: center; gap: 8px; text-align: center; text-decoration: none; color: inherit; }
+.case-img { display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; padding: 8px; border: 1px solid var(--gold-soft); background: #fff; margin-bottom: 14px; transition: box-shadow .4s ease, border-color .4s ease; }
+.case-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.case-card:hover .case-img { border-color: var(--gold); box-shadow: 0 24px 44px -26px rgba(16, 60, 74, .55); }
+.case-card:hover .case-img img { transform: scale(1.03); }
+.case-card h2 { font-size: 1.85rem; }
+.case-link { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--ink); padding-bottom: 4px; border-bottom: 1px solid var(--gold); margin-top: 4px; }
+.case-card:hover .case-link { color: var(--honey-deep); }
+
+.case-viewer { width: min(100vw - 24px, 1180px); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--gold-soft); background: var(--paper); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.case-viewer::backdrop { background: rgba(16, 60, 74, .72); }
+.case-bar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px clamp(16px, 4vw, 40px); background: rgba(255, 253, 248, .96); border-bottom: 1px solid var(--gold-soft); }
+.case-bar h2 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); }
+.case-close { font: 300 2rem/1 var(--body); width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; flex: none; }
+.case-close:hover { border-color: var(--ink); }
+.case-pages { display: grid; gap: clamp(24px, 4vw, 44px); padding: clamp(20px, 4vw, 40px); }
+.case-page { margin: 0; display: grid; gap: 10px; }
+.case-page img { width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--pearl); box-shadow: 0 20px 40px -28px rgba(16, 60, 74, .6); }
+.case-page figcaption { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--honey-deep); }
+.case-foot { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 8px 20px clamp(28px, 4vw, 44px); }
+.case-foot .btn { padding: 14px 24px; }
+body:has(.case-viewer[open]) { overflow: hidden; }
