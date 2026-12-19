@@ -21,7 +21,7 @@
     document.getElementById("case-tag").textContent = c.style;
     pagesEl.innerHTML = PAGES.map((label, n) =>
       `<figure class="case-page">
-        <img src="assets/branding/${c.slug}-${n + 1}.webp" alt="${c.name.replace(/&/g, "&amp;")} brand ${label.toLowerCase()} page" width="1600" height="900"${n ? ' loading="lazy"' : ""}>
+        <img src="assets/branding/${c.slug}-${n + 1}.webp" alt="${c.name.replace(/&/g, "&amp;")} brand ${label.toLowerCase()} page" width="2400" height="1350"${n ? ' loading="lazy"' : ""}>
         <figcaption>${String(n + 1).padStart(2, "0")} &nbsp;·&nbsp; ${label}</figcaption>
       </figure>`).join("");
     pagesEl.scrollTop = 0;
